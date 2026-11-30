@@ -42,10 +42,10 @@ c2.metric(kpis["label"].iloc[1], f"{kpis['value'].iloc[1]:+.2f} points")
 c3.metric(kpis["label"].iloc[2], f"{kpis['value'].iloc[2]:.2f}%")
 
 #Bar
-st.subheader("Average Minimum Nights by Neighborhood (ordered from highest to lowest average price")
+st.subheader("Average Minimum Nights by Neighborhood (ordered from highest to lowest average price)")
 st.altair_chart(
 alt.Chart(ranking).mark_bar().encode(
-    x=alt.X("label:N", sort=None, title="Neighborhood", axis=alt.Axis(labelAngle=0)),
+    x=alt.X("label:N", sort=None, title="Neighborhood", axis=alt.Axis(labelAngle=-90)),
     y=alt.Y("value:Q", title="Average minimum nights"),
     ),
 use_container_width=True,
