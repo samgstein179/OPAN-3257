@@ -41,12 +41,18 @@ c1.metric(kpis["label"].iloc[0], f"{kpis['value'].iloc[0]:.2f}%")
 c2.metric(kpis["label"].iloc[1], f"{kpis['value'].iloc[1]:+.2f} points")
 c3.metric(kpis["label"].iloc[2], f"{kpis['value'].iloc[2]:.2f}%")
 
-left, right = st.columns(2)
-with left:
-    st.subheader("Average minimum nights by neighborhood")
-    st.bar_chart(ranking, x="label", y="value")
-with right:
-    st.subheader("Monthly occupancy (%)")
+#Bar
+    st.subheader("Average Minimum Nights by Neighborhood (ordered from highest to lowest average price")
+    st.altair_chart(
+    alt.Chart(ranking).mark_bar().encode(
+        x=alt.X("label:N", sort=None, title="Neighborhood", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("value:Q", title="Average minimum nights"),
+    ),
+    use_container_width=True,
+)
+
+#Line
+    st.subheader("Monthly Occupancy (%)")
     # Altair keeps the months in calendar order (st.line_chart would sort the names alphabetically)
     st.altair_chart(
         alt.Chart(trend).mark_line(point=True).encode(
