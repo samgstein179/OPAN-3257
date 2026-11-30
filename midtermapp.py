@@ -4,6 +4,18 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Stockholm Airbnb Dashboard", layout="wide")
+st.markdown(
+    """
+    <style>
+    [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 st.title("Stockholm Airbnb Market: Stay Length, Occupancy and Ratings")
 st.caption("Data sourced from Inside Airbnb (Stockholm, scrape date 2026-09-25) at https://insideairbnb.com/get-the-data/.")
 
