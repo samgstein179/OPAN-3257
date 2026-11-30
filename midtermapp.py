@@ -3,10 +3,9 @@ import duckdb
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Stockholm Airbnb - Stays Dashboard", layout="wide")
-st.title("Stockholm Airbnb: stay length, occupancy and ratings")
-st.caption("Inside Airbnb, Stockholm, scrape date 2026-09-25. Every number below comes from a query in our Colab notebook. "
-           "Occupancy = share of calendar nights not open for booking (a booking or a host block).")
+st.set_page_config(page_title="Stockholm Airbnb Dashboard", layout="wide")
+st.title("Stockholm Airbnb Market: stay length, occupancy and ratings")
+st.caption("Data sourced from Inside Airbnb (Stockholm, scrape date 2026-09-25) at https://insideairbnb.com/get-the-data/.")
 
 
 @st.cache_data
