@@ -68,10 +68,13 @@ st.markdown(
 1. **Keep short stays as the default.** About 58% of listings allow short-term stays from 2-6 days, with an additional 29.01%
    of one-night only listings. Flexible minimum-night rules are what the market expects, and can be made into a criteria for 
    superhost status to incentivize flexibility in bookings from hosts. 
-2. **Promote long stays in Skarpnäcks and Rinkeby-Tensta.** They have the highest average
-   minimum nights (9.7 and 8.3), so they are the natural places to market monthly stays.
+2. **Promote long stays in Skarpnäcks and Rinkeby-Tensta.** Other queries
+    have identified Södermalms as a high-yield nieghborhood and Farsta as
+    untapped but profitable for its middle ground price. This graph highlights
+    Skarpnäcks and Rinkeby-Tensta for their highest average minimum nights (9.7 and 8.3),
+    making them the natural places to market monthly stays especially during lower occupancy months.
 3. **Don't count on occupancy alone for ratings.** High-occupancy listings rate only 0.12
-   points above the market average and have a lower superhost share, so good amenities and
-   service still have to be earned. Staff and price for the autumn peak (about 57% occupancy in October).
+   points above the market average and have a lower superhost share by 2%, so good amenities and
+   service still have to be earned. Occupancy surprisngly peaks at around 57% in October rather than the summer.
 """
 )
