@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Stockholm Airbnb Dashboard", layout="wide")
-st.title("Stockholm Airbnb Market: stay length, occupancy and ratings")
+st.title("Stockholm Airbnb Market: Stay Length, Occupancy and Ratings")
 st.caption("Data sourced from Inside Airbnb (Stockholm, scrape date 2026-09-25) at https://insideairbnb.com/get-the-data/.")
 
 
@@ -44,7 +44,7 @@ with right:
         use_container_width=True,
     )
 
-st.header("Recommendations BUT CLAUDE GENERATED SO I'LL ADAPT TO WHAT YOU WRITE")
+st.header("Recommendations")
 st.markdown(
     """
 1. **Keep short stays as the default.** About 87% of listings allow stays under 7 nights,
