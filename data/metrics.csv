@@ -1,0 +1,34 @@
+metric,label,value
+kpi,"Question 2: 
+Percent of short-term listings (2-6 days)",58.26
+kpi,"Question 3: 
+High vs. low-occupancy rating premium 
+(+/- average points to market average)",0.12
+kpi,"The big surprise: 
+High-occupancy's decrease in superhost percent vs. low-occupancy",2.0
+ranking,Bromma,5.12
+ranking,Östermalms,4.59
+ranking,Södemals,3.56
+ranking,Norrmalms,5.46
+ranking,Farsta,6.65
+ranking,Älvsjö,3.39
+ranking,Enskende-Årsta-Vantörs,4.89
+ranking,Hägersten-Liljeholmens,5.4
+ranking,Kungsholmens,3.54
+ranking,Hässelby-Vällingby,4.24
+ranking,Skarpnäcks,9.74
+ranking,Spånga-Tensta,6.18
+ranking,Rinkeby-Tensta,8.32
+ranking,Skärholmens,5.56
+trend,January,36.69
+trend,February,35.15
+trend,March,35.05
+trend,April,42.45
+trend,May,42.19
+trend,June,43.04
+trend,July,49.02
+trend,August,48.76
+trend,September,51.86
+trend,October,56.79
+trend,November,42.87
+trend,December,39.26
