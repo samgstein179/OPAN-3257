@@ -74,7 +74,7 @@ st.markdown(
     Skarpnäcks and Rinkeby-Tensta for their highest average minimum nights (9.7 and 8.3),
     making them the natural places to market monthly stays especially during lower occupancy months.
 3. **Don't count on occupancy alone for ratings.** High-occupancy listings rate only 0.12
-   points above the market average and have a lower superhost share by 2%, so good amenities and
+   points above low-occupancy listings (0.06 above market average) and have a lower superhost share by 2%, so good amenities and
    service still have to be earned. Occupancy surprisngly peaks at around 57% in October rather than the summer.
 """
 )
