@@ -16,7 +16,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.title("Stockholm Airbnb Market: Stay Length, Occupancy and Ratings")
+st.title("Stockholm Airbnb Market: Stay Length, Occupancy, and Ratings")
 st.caption("Data sourced from Inside Airbnb (Stockholm, scrape date 2026-09-25) at https://insideairbnb.com/get-the-data/.")
 
 
@@ -65,8 +65,9 @@ st.altair_chart(
 st.header("Recommendations")
 st.markdown(
     """
-1. **Keep short stays as the default.** About 87% of listings allow stays under 7 nights,
-   so flexible minimum-night rules are what the market expects.
+1. **Keep short stays as the default.** About 58% of listings allow short-term stays from 2-6 days, with an additional 29.01%
+   of one-night only listings. Flexible minimum-night rules are what the market expects, and can be made into a criteria for 
+   superhost status to incentivize flexibility in bookings from hosts. 
 2. **Promote long stays in Skarpnäcks and Rinkeby-Tensta.** They have the highest average
    minimum nights (9.7 and 8.3), so they are the natural places to market monthly stays.
 3. **Don't count on occupancy alone for ratings.** High-occupancy listings rate only 0.12
