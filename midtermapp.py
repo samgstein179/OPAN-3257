@@ -38,7 +38,7 @@ kpis = duckdb.sql("""
 
 c1, c2, c3 = st.columns(3)
 c1.metric(kpis["label"].iloc[0], f"{kpis['value'].iloc[0]:.2f}%")
-c2.metric(kpis["label"].iloc[1], f"{kpis['value'].iloc[1]:+.2f}points")
+c2.metric(kpis["label"].iloc[1], f"{kpis['value'].iloc[1]:+.2f} points")
 c3.metric(kpis["label"].iloc[2], f"{kpis['value'].iloc[2]:.2f}%")
 
 left, right = st.columns(2)
