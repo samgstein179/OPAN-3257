@@ -46,8 +46,8 @@ st.subheader("Average Minimum Nights by Neighborhood (ordered from highest to lo
 st.altair_chart(
 alt.Chart(ranking).mark_bar().encode(
     x=alt.X("label:N", sort=None, title="Neighborhood", axis=alt.Axis(labelAngle=-90)),
-    y=alt.Y("value:Q", title="Average minimum nights"),
-    ),
+    y=alt.Y("value:Q", title="Average Minimum Nights"),
+    ).properties(height=400),
 use_container_width=True,
 )
 
@@ -58,7 +58,7 @@ st.altair_chart(
     alt.Chart(trend).mark_line(point=True).encode(
          x=alt.X("label:N", sort=None, title="Month"),
          y=alt.Y("value:Q", title="Occupancy (%)"),
-     ),
+     ).properties(height=400),
     use_container_width=True,
 )
 
