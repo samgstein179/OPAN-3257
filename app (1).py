@@ -1,10 +1,12 @@
+import altair as alt
 import duckdb
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Hilltop Voyages - Stays Dashboard", layout="wide")
-st.title("Hilltop Voyages: where the stay revenue comes from")
-st.caption("Simulated data. Every number below comes from a query in our Colab notebook.")
+st.set_page_config(page_title="Stockholm Airbnb - Stays Dashboard", layout="wide")
+st.title("Stockholm Airbnb: stay length, occupancy and ratings")
+st.caption("Inside Airbnb, Stockholm, scrape date 2026-09-25. Every number below comes from a query in our Colab notebook. "
+           "Occupancy = share of calendar nights not open for booking (a booking or a host block).")
 
 
 @st.cache_data
@@ -12,41 +14,46 @@ def load(name):
     return pd.read_csv(f"data/{name}.csv")
 
 
-revenue = load("revenue_by_type")          # pattern 1: a CSV exported from Colab
-months = load("stays_by_month")
-segments = load("segment_vs_company")
+metrics = load("metrics")                                   # pattern 1: a CSV exported from Colab
+ranking = metrics[metrics["metric"] == "ranking"]
+trend = metrics[metrics["metric"] == "trend"]
 
-# pattern 2: run the SQL right here with DuckDB, straight over the raw CSV files
-check = duckdb.sql("""
-    SELECT COUNT(*) AS stays, ROUND(SUM(b.total), 2) AS revenue
-    FROM 'data/voyages_bookings.csv' b
-    JOIN 'data/voyages_properties.csv' p ON p.property_id = b.property_id
-    WHERE b.status = 'completed'
-""").df().iloc[0]
+# pattern 2: run the SQL right here with DuckDB, straight over the CSV file
+kpis = duckdb.sql("""
+    SELECT label, value
+    FROM 'data/metrics.csv'
+    WHERE metric = 'kpi'
+""").df()
 
 c1, c2, c3 = st.columns(3)
-c1.metric("Completed stays", f"{int(check['stays']):,}")
-c2.metric("Stay revenue", f"${check['revenue']:,.0f}")
-c3.metric("Company average stay", f"${segments['company_avg'].iloc[0]:,.2f}")
+c1.metric(kpis["label"].iloc[0], f"{kpis['value'].iloc[0]:.2f}%")
+c2.metric(kpis["label"].iloc[1], f"{kpis['value'].iloc[1]:+.2f}")
+c3.metric(kpis["label"].iloc[2], f"{kpis['value'].iloc[2]:.2f} pts")
 
 left, right = st.columns(2)
 with left:
-    st.subheader("Revenue by property type")
-    st.bar_chart(revenue, x="property_type", y="revenue")
+    st.subheader("Average minimum nights by neighborhood")
+    st.bar_chart(ranking, x="label", y="value")
 with right:
-    st.subheader("Completed stays by check-in month")
-    st.line_chart(months, x="month", y="stays")
+    st.subheader("Monthly occupancy (%)")
+    # Altair keeps the months in calendar order (st.line_chart would sort the names alphabetically)
+    st.altair_chart(
+        alt.Chart(trend).mark_line(point=True).encode(
+            x=alt.X("label:N", sort=None, title="Month"),
+            y=alt.Y("value:Q", title="Occupancy (%)"),
+        ),
+        use_container_width=True,
+    )
 
-st.subheader("Average stay by segment (company average = $771.81)")
-st.bar_chart(segments, x="segment", y="avg_stay")
-
-st.header("Recommendations")
+st.header("Recommendations BUT CLAUDE GENERATED SO I'LL ADAPT TO WHAT YOU WRITE")
 st.markdown(
     """
-1. **Protect Hotels first.** They bring most of the completed stay revenue, so a hotel
-   rate or availability problem costs more than anything else.
-2. **Target Family and Retiree travelers.** Their average stay beats the company average
-   by wide margins.
-3. **Lift Business spend.** Business has the most stays but the lowest average stay.
+1. **Keep short stays as the default.** About 87% of listings allow stays under 7 nights,
+   so flexible minimum-night rules are what the market expects.
+2. **Promote long stays in Skarpnäcks and Rinkeby-Tensta.** They have the highest average
+   minimum nights (9.7 and 8.3), so they are the natural places to market monthly stays.
+3. **Don't count on occupancy alone for ratings.** High-occupancy listings rate only 0.12
+   points above the market average and have a lower superhost share, so good amenities and
+   service still have to be earned. Staff and price for the autumn peak (about 57% occupancy in October).
 """
 )
